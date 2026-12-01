@@ -783,7 +783,7 @@ def write_file_cdf(f, ccf_name, packetbase, derivedbase, offset):
             'SPARE' if int(param_i["role"]) == 8 else '',                     # CDF_DESCR  # TODO: or CPC_DESCR
             size,                                                             # CDF_ELLEN
             outp(param_i["_offset"]+offset, 4) if param_i["_offset"] is not None else outp(offset, 4),  # CDF_BIT ... TODO: check exception
-            outp(param_i["group"], 2) if int(param_i["group"]) != 0 else '',  # CDF_GRPSIZE
+            outp(param_i["group"], 2) if int(param_i["group"]) != 0 else '0',  # CDF_GRPSIZE
             '' if int(param_i["role"]) == 8 else get_cpc_name(param),         # CDF_PNAME:  '' for Spare
             # NOTE: if text/numeric calibrated (CPC_CATEG = T/C) then 'E'
             'E' if (param_i["value"] != '' and not param_i["value"].isdigit()) or (len(param["type"]["enums"]) > 0 and int(param_i["role"]) == 3) else 'R',  # CDF_INTER
